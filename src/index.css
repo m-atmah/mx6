@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Neo-Y2K Digital Renaissance: Merging 2026's dopamine-driven aesthetics with technical sophistication for Mohammad's portfolio
+   - Visual Style: High-energy neon gradients, interactive 3D hover states, split-screen storytelling with static/dynamic contrast
+   - Rationale: Portfolio must showcase both creative personality and technical prowess through bold animations, saturated colors, and immersive interactions while maintaining professional credibility
+
+2. TYPOGRAPHY:
+   - Space Grotesk (Sans): Geometric yet humanist, perfect for Y2K nostalgia with modern technical edge. Wide apertures ensure readability in neon-lit contexts. Variable weight range supports expressive hierarchy from delicate UI labels to bold project titles
+   - JetBrains Mono: Code snippets, technical skill tags, and data-driven project metrics. Ligatures and clear distinction between similar characters (0/O, 1/l/I) enhance developer credibility
+
+3. COLOR SYSTEM:
+   - Brand Primary (Hue 280° Magenta-Purple): Electric, memorable, bridges creativity and tech. High chroma (0.22) for dopamine effect without sacrificing legibility
+   - --brand maps to --primary (CTA buttons, active states), --accent (interactive highlights, neon glows), --ring (focus states with glow effect)
+   - Semantic Colors: success (cyan-green H:160) for completed projects, warning (electric orange H:50) for WIP states, destructive (hot pink H:350) for critical actions
+   - Chart colors use full spectrum (cyan, magenta, yellow, lime, coral) for skill graphs and project analytics
+
+4. USAGE GUIDE:
+   - Layout: Full-width hero with split-screen project showcases. Bento grid for skills/services. Centered max-width container (1280px) for case studies
+   - Special Effects: backdrop-blur-xl on navigation and cards, neon glow on hover (box-shadow with brand color at 40% opacity), 3D transform on project thumbnails (rotateY on hover)
+   - Animation Strategy: Smooth 300ms transitions for micro-interactions, stagger animations for project grid reveals, parallax scrolling for hero section
+   - Accessibility: Maintain 4.5:1 contrast despite bright palette, reduce motion for prefers-reduced-motion, ensure focus indicators have 3px neon ring
+   - Dark Mode Default: Portfolio optimized for dark-first experience with optional light toggle. Dark mode uses deeper backgrounds (L:0.12) for OLED optimization
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Space Grotesk, system-ui, -apple-system, sans-serif;
+  --font-mono: JetBrains Mono, Consolas, monospace;
+  
+  /* Radius */
+  --radius: 0.75rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.005 280);
+  --foreground: oklch(0.15 0.02 280);
+  --card: oklch(0.99 0.008 280);
+  --card-foreground: oklch(0.15 0.02 280);
+  --popover: oklch(0.99 0.008 280);
+  --popover-foreground: oklch(0.15 0.02 280);
+  --primary: oklch(0.55 0.22 280);
+  --primary-foreground: oklch(0.98 0.01 280);
+  --secondary: oklch(0.92 0.015 280);
+  --secondary-foreground: oklch(0.25 0.03 280);
+  --muted: oklch(0.94 0.01 280);
+  --muted-foreground: oklch(0.48 0.02 280);
+  --accent: oklch(0.88 0.18 320);
+  --accent-foreground: oklch(0.15 0.02 280);
+  --destructive: oklch(0.58 0.24 350);
+  --destructive-foreground: oklch(0.98 0.01 350);
+  --border: oklch(0.88 0.02 280);
+  --input: oklch(0.88 0.02 280);
+  --ring: oklch(0.55 0.22 280);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.60 0.20 190);
+  --chart-2: oklch(0.62 0.22 280);
+  --chart-3: oklch(0.68 0.18 60);
+  --chart-4: oklch(0.65 0.21 140);
+  --chart-5: oklch(0.64 0.23 20);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.96 0.008 280);
+  --sidebar-foreground: oklch(0.35 0.03 280);
+  --sidebar-primary: oklch(0.55 0.22 280);
+  --sidebar-primary-foreground: oklch(0.98 0.01 280);
+  --sidebar-accent: oklch(0.88 0.18 320);
+  --sidebar-accent-foreground: oklch(0.15 0.02 280);
+  --sidebar-border: oklch(0.88 0.02 280);
+  --sidebar-ring: oklch(0.55 0.22 280);
+}
+
+.dark {
+  --background: oklch(0.12 0.015 280);
+  --foreground: oklch(0.92 0.01 280);
+  --card: oklch(0.16 0.02 280);
+  --card-foreground: oklch(0.92 0.01 280);
+  --popover: oklch(0.14 0.018 280);
+  --popover-foreground: oklch(0.92 0.01 280);
+  --primary: oklch(0.65 0.25 280);
+  --primary-foreground: oklch(0.12 0.015 280);
+  --secondary: oklch(0.22 0.025 280);
+  --secondary-foreground: oklch(0.88 0.01 280);
+  --muted: oklch(0.20 0.02 280);
+  --muted-foreground: oklch(0.62 0.015 280);
+  --accent: oklch(0.70 0.22 320);
+  --accent-foreground: oklch(0.12 0.015 280);
+  --destructive: oklch(0.65 0.26 350);
+  --destructive-foreground: oklch(0.95 0.01 350);
+  --border: oklch(0.25 0.025 280);
+  --input: oklch(0.25 0.025 280);
+  --ring: oklch(0.65 0.25 280);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.68 0.22 190);
+  --chart-2: oklch(0.70 0.25 280);
+  --chart-3: oklch(0.75 0.20 60);
+  --chart-4: oklch(0.72 0.23 140);
+  --chart-5: oklch(0.71 0.25 20);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.14 0.018 280);
+  --sidebar-foreground: oklch(0.78 0.015 280);
+  --sidebar-primary: oklch(0.65 0.25 280);
+  --sidebar-primary-foreground: oklch(0.12 0.015 280);
+  --sidebar-accent: oklch(0.70 0.22 320);
+  --sidebar-accent-foreground: oklch(0.12 0.015 280);
+  --sidebar-border: oklch(0.25 0.025 280);
+  --sidebar-ring: oklch(0.65 0.25 280);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
